@@ -4,8 +4,11 @@ import NativeCalculator  from './specs/NativeCalculator'
 
 export default function App() {
   const [addResult, setAddResult] = React.useState(0);
-  const [subResult, setSubResult] = React.useState(0);
+  
+  //sync call
+  const subResult = NativeCalculator.sub(3,1)
 
+  // async call 
   const getAdditionResult = async () => {
     try{
           const res = await NativeCalculator.add(1,2);
@@ -14,18 +17,9 @@ export default function App() {
       console.log(e);
     }
   }
-   const getSubResult = async () => {
-    try{
-          const res = await NativeCalculator.sub(3,1);
-          setSubResult(res);
-    }catch(e){
-      console.log(e);
-    }
-  }
 
   useEffect(()=>{
     getAdditionResult();
-    getSubResult();
   },[])
 
   return (
